@@ -100,13 +100,22 @@ api.nvim_create_user_command("TogglePadding", function()
     if enabled then create_padding() else remove_padding() end
 end, {})
 
--- Inicialización del padding al arrancar o cambiar de pestaña
-api.nvim_create_autocmd({ "VimEnter", "TabEnter" }, {
+-- Inicialización automática
+api.nvim_create_autocmd("VimEnter", {
     group = augroup,
     callback = function()
-        -- Un leve retraso evita parpadeos molestos con dashboards/pantallas de inicio
+        -- No destruir la pantalla de bienvenida
+        if vim.fn.argc() > 0 then
+            vim.defer_fn(create_padding, 20)
+        end
+    end,
+})
+
+api.nvim_create_autocmd({ "BufReadPost", "TabNewEntered" }, {
+    group = augroup,
+    callback = function()
         vim.defer_fn(create_padding, 20)
-    end
+    end,
 })
 
 -- Escucha cuando se cierra cualquier ventana. Si solo queda el padding,
