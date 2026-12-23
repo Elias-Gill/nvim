@@ -172,7 +172,7 @@ local function client_covers(client, path)
     end
 
     for _, folder in ipairs(folders) do
-        if path_under(vim.uri_to_fname(folder.uri), path) then
+        if path_under(vim.uri.to_fname(folder.uri), path) then
             return true
         end
     end
@@ -216,7 +216,7 @@ local function notify_watched(changes)
             for _, change in ipairs(changes) do
                 if client_covers(client, change.path) then
                     table.insert(events, {
-                        uri = vim.uri_from_fname(change.path),
+                        uri = vim.uri.from_fname(change.path),
                         type = change.type,
                     })
                 end

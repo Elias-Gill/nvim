@@ -56,7 +56,7 @@ local function create_padding()
     -- Forzamos el split al extremo izquierdo del layout
     vim.cmd("topleft vsplit")
     local win = api.nvim_get_current_win()
-    api.nvim_win_set_width(win, padding_width())
+    api.nvim_win_resize(win, padding_width(), -1)
 
     -- Configuración estética moderna usando la metatabla de la ventana (vim.wo)
     local wo = vim.wo[win]
